@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/nanchang/xw/Rosetta-Fuzzer/nnsmith/backends/factory.py", line 121, in checked_compile
+    return self.checked_make_backend(testcase.model)
+  File "/home/nanchang/xw/Rosetta-Fuzzer/nnsmith/backends/factory.py", line 117, in checked_make_backend
+    return self.make_backend(model)
+  File "/home/nanchang/anaconda3/envs/polyjuice/lib/python3.10/site-packages/multipledispatch/dispatcher.py", line 439, in __call__
+    return func(self.obj, *args, **kwargs)
+  File "/home/nanchang/xw/Rosetta-Fuzzer/nnsmith/backends/openvino.py", line 43, in make_backend
+    compiled = self.core.compile_model(ov_model, device_name=self.device)
+  File "/home/nanchang/anaconda3/envs/polyjuice/lib/python3.10/site-packages/openvino/_ov_api.py", line 610, in compile_model
+    super().compile_model(model, device_name, {} if config is None else config),
+RuntimeError: Exception from src/inference/src/cpp/core.cpp:114:
+Exception from src/inference/src/dev/plugin.cpp:53:
+Check 'element::Type::merge(result_et, node->get_input_element_type(0), node->get_input_element_type(1))' failed at src/core/src/op/util/elementwise_args.cpp:18:
+While validating node 'opset1::Multiply v4_0 (opset1::Parameter v0_0[0]:f64[13], opset1::Constant Constant_187988485[0]:f32[1]) -> (f32[13])' with friendly_name 'v4_0':
+Arguments do not have the same element type (arg0 element type: f64, arg1 element type: f32).
+
+
+
