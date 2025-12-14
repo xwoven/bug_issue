@@ -1,0 +1,16 @@
+digraph D {
+  node [shape=Mrecord];
+  0 [label="{Input|{<o0> v0_0}}",fillcolor=cadetblue1,style=filled,];
+  5 [label="{{<i0> v0_0}|torch.Flatten|{<o0> v5_0}}",];
+  4 [label="{{<i0> v0_0}|core.Neg|{<o0> v4_0}}",];
+  1 [label="{{<i0> v0_0}|Cast \{'to'= float32, 'op_index'= 3\}|{<o0> v1_0}}",];
+  2 [label="{{<i0> v1_0|<i1> v1_0}|core.Min|{<o0> v2_0}}",];
+  3 [label="{{<i0> v2_0|<i1> v1_0}|core.Mul|{<o0> v3_0}}",];
+  0:o0 -> 5:i0 [label="f64[13]"];
+  0:o0 -> 4:i0 [label="f64[13]"];
+  0:o0 -> 1:i0 [label="f64[13]"];
+  1:o0 -> 2:i0 [label="f32[13]"];
+  1:o0 -> 2:i1 [label="f32[13]"];
+  2:o0 -> 3:i0 [label="f32[13]"];
+  1:o0 -> 3:i1 [label="f32[13]"];
+}
