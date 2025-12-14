@@ -1,0 +1,20 @@
+digraph D {
+  node [shape=Mrecord];
+  7 [label="{Input|{<o0> v7_0}}",fillcolor=cadetblue1,style=filled,];
+  5 [label="{Constant|{<o0> v5_0}}",fillcolor=lightpink,style=filled,];
+  0 [label="{Constant|{<o0> v0_0}}",fillcolor=lightpink,style=filled,];
+  2 [label="{Input|{<o0> v2_0}}",fillcolor=cadetblue1,style=filled,];
+  6 [label="{{<i0> v0_0|<i1> v5_0}|core.Max|{<o0> v6_0}}",];
+  8 [label="{{<i0> v7_0}|Cast \{'to'= bool, 'op_index'= 5\}|{<o0> v8_0}}",];
+  1 [label="{{<i0> v2_0}|torch.Flatten|{<o0> v1_0}}",];
+  4 [label="{{<i0> v8_0|<i1> v2_0|<i2> v6_0}|core.Where|{<o0> v4_0}}",];
+  3 [label="{{<i0> v4_0}|Cast \{'to'= bool, 'op_index'= 8\}|{<o0> v3_0}}",];
+  0:o0 -> 6:i0 [label="i64[]"];
+  5:o0 -> 6:i1 [label="i64[16]"];
+  7:o0 -> 8:i0 [label="b[1]"];
+  2:o0 -> 1:i0 [label="i64[16]"];
+  8:o0 -> 4:i0 [label="b[1]"];
+  2:o0 -> 4:i1 [label="i64[16]"];
+  6:o0 -> 4:i2 [label="i64[16]"];
+  4:o0 -> 3:i0 [label="i64[16]"];
+}

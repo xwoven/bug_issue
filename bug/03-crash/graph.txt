@@ -13,3 +13,4 @@ digraph D {
   3:o0 -> 1:i0 [label="f64[]"];
   3:o0 -> 1:i1 [label="f64[]"];
 }
+[model.onnx](https://github.com/xwoven/bug_issue/raw/main/bug/03-crash/model.onnx)
